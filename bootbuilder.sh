@@ -3,19 +3,19 @@ set -e
 
 # Define directories for the ISO structure
 BASE_DIR="/bootbuilder"
-INPUT_DIR="/bootbuilder/input"
+INPUT_DIR="$BASE_DIR/input"
 
-SQUASHFS_DIR="/boobuilder/squashfs"
+SQUASHFS_DIR="$BASE_DIR/squashfs"
 
-OUTPUT_DIR="/bootbuilder/output"
+OUTPUT_DIR="$BASE_DIR/output"
 OUTPUT_ISO="$OUTPUT_DIR/bootable.iso"
 
-ISO_DIR="/bootbuilder/iso"
+ISO_DIR="$BASE_DIR/iso"
 EFI_DIR="$ISO_DIR/EFI/BOOT"
 ISOLINUX_DIR="$ISO_DIR/isolinux"
 GRUB_DIR="$ISO_DIR/boot/grub"
 
-IMG_DIR="/bootbuilder/img"
+IMG_DIR="$BASE_DIR/img"
 
 # FAI Bootable Files URLs
 KERNEL_URL="https://static.tuxedocomputers.com/webfai/fai/prod/vmlinuz"
@@ -31,7 +31,7 @@ SQUASHFS_IMG_WD="$SQUASHFS_DIR/squashfs"
 FAI_CONFIG_TGZ="$INPUT_DIR/fai_config.tgz"
 BASEFILE_TGZ="$INPUT_DIR/UBUNTU_2404_BASE.tar.xz"
 
-# Download files if they don't already exist in /bootbuilder/iso
+# Download files if they don't already exist 
 if [ ! -f "$INPUT_DIR/vmlinuz" ]; then
     echo "Downloading kernel..."
     curl -o "$INPUT_DIR/vmlinuz" $KERNEL_URL
@@ -47,13 +47,14 @@ if [ ! -f "$SQUASHFS_IMG_IN" ]; then
     curl -o "$SQUASHFS_IMG_IN" $SQUASHFS_URL
 fi
 
+
 if [ ! -f "$FAI_CONFIG_TGZ" ]; then
     echo "Downloading FAI config..."
     curl -o "$FAI_CONFIG_TGZ" $FAI_CONFIG_URL
 fi
 
-if [ ! -f "$BASEFILE_URL" ]; then
-    echo "Downloading FAI config..."
+if [ ! -f "$BASEFILE_TGZ" ]; then
+    echo "Downloading basefile"
     curl -o "$BASEFILE_TGZ" $BASEFILE_URL
 fi
 
